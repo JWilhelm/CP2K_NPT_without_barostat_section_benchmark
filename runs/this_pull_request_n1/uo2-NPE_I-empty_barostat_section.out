@@ -1,0 +1,792 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               1
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-23 01:25:00.253
+ ***** ** ***  *** **   PROGRAM STARTED ON                                  node
+ **    ****   ******    PROGRAM STARTED BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3856035
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   a959cb8435
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-23 01:16:27
+ CP2K| Program compiled on                                                  node
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/...
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name                      uo2-NPE_I-empty_barostat_section.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                           uo2-NPE_I-empty_barostat_section
+ GLOBAL| Run type                                                             MD
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             1
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526933628     526933628     526933628     526933628
+ MEMORY| MemFree             332168188     332168188     332168188     332168188
+ MEMORY| Buffers                   580           580           580           580
+ MEMORY| Cached               62928076      62928076      62928076      62928076
+ MEMORY| Slab                 39751868      39751868      39751868      39751868
+ MEMORY| SReclaimable         33780768      33780768      33780768      33780768
+ MEMORY| MemLikelyFree       418833064     418833064     418833064     418833064
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+
+                      ************* ******** ***********   
+                     ************* **********************  
+                     ****     **** ****      ***********   
+                     ******** ****  *******     ****       
+                     *******  ****   *******   ****        
+                     ****     ****       ****  ****        
+                     ****     **** **********  ****        
+                      ****     **** ********    ****       
+                     FRONTIERS IN SIMULATION TECHNOLOGY    
+                                                           
+                        C.J. Mundy, S. Balasubramanian,    
+                     Ken Bagchi, J. Hutter, Ari Seitsonen  
+                      IFW Kuo, T. Laino, J. VandeVondele   
+                                 Version 1.0               
+
+                                                           
+
+
+ EWALD| Summation is done by:                                               SPME
+ EWALD| Alpha parameter [       ANGSTROM^-1]                              0.3500
+ EWALD| Real Space Cutoff [          ANGSTROM]                            9.6398
+ EWALD| G-space max. Miller index                         16        16        16
+ EWALD| Spline interpolation order                                             6
+
+ FORCEFIELD| Total charge of the classical system:                  0.0000000000
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ SPLINE_INFO| Generating 3 splines for NONBONDED14 interactions 
+              Due to 2 different atomic kinds
+  ...1  ...2  ...3
+ SPLINE_INFO| Number of unique splines computed:            1
+
+ SPLINE_INFO| Generating 3 splines for NONBONDED interactions 
+              Due to 2 different atomic kinds
+  ...1  ...2  ...3
+ SPLINE_INFO| Number of unique splines computed:            3
+
+ MD_PAR| Molecular dynamics protocol (MD input parameters)
+ MD_PAR| Ensemble type                                                     NPE_I
+ MD_PAR| Number of time steps                                                 10
+ MD_PAR| Time step [fs]                                                 0.500000
+ MD_PAR| Temperature [K]                                              300.000000
+ MD_PAR| Temperature tolerance [K]                                      0.000000
+ MD_PAR| Pressure [bar]                                                 0.000000
+ MD_PAR| Barostat time constant [fs]                                 1000.000000
+ MD_PAR| Print MD information every                                    1 step(s)
+ MD_PAR| File type   Print frequency [steps]                          File names
+ MD_PAR| Coordinates          1       uo2-NPE_I-empty_barostat_section-pos-1.xyz
+ MD_PAR| Cell                 1          uo2-NPE_I-empty_barostat_section-1.cell
+ MD_PAR| Velocities           1       uo2-NPE_I-empty_barostat_section-vel-1.xyz
+ MD_PAR| Energies             1          uo2-NPE_I-empty_barostat_section-1.ener
+ MD_PAR| Dump                20       uo2-NPE_I-empty_barostat_section-1.restart
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      1.04324389359E+09   1.07593681203E+09   1.07593681203E+09
+ ROT|      x             -0.577350269190     -0.033030034330      0.815828219357
+ ROT|      y             -0.577350269190     -0.690012945922     -0.436518958496
+ ROT|      z             -0.577350269190      0.723042980252     -0.379309260861
+ ROT| Number of rotovibrational vectors                                        6
+
+ DOF| Calculation of degrees of freedom
+ DOF| Number of atoms                                                         96
+ DOF| Number of intramolecular constraints                                     0
+ DOF| Number of intermolecular constraints                                     0
+ DOF| Invariants (translations + rotations)                                    3
+ DOF| Degrees of freedom                                                     285
+
+ DOF| Restraints information
+ DOF| Number of intramolecular restraints                                      0
+ DOF| Number of intermolecular restraints                                      0
+
+ MD_VEL| Velocities initialization
+ MD_VEL| Initial temperature [K]                                      300.000000
+ MD_VEL| COM velocity            -0.0000000000     0.0000000000     0.0000000000
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.508379549857381
+
+ STRESS| Analytical stress tensor [bar]
+ STRESS|                        x                   y                   z
+ STRESS|      x        2.65392205467E+04   2.27812121819E-05   2.27811863020E-05
+ STRESS|      y        2.27812121819E-05   2.65392205467E+04   2.27810824169E-05
+ STRESS|      z        2.27811863020E-05   2.27810824169E-05   2.65392205467E+04
+ STRESS| 1/3 Trace                                             2.65392205467E+04
+ STRESS| Determinant                                           1.86923752381E+13
+
+ STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
+ STRESS|                        1                   2                   3
+ STRESS| Eigenvalues   2.65392205240E+04   2.65392205240E+04   2.65392205923E+04
+ STRESS|      x           0.707108390271     -0.408276074764      0.577328650929
+ STRESS|      y          -0.707105172069     -0.408285369332      0.577326019526
+ STRESS|      z          -0.000006440359      0.816464147385      0.577396134377
+
+ MD_INI| MD initialization
+ MD_INI| Potential energy [hartree]                          -0.118508379550E+03
+ MD_INI| Kinetic energy [hartree]                             0.135381355926E+00
+ MD_INI| Temperature [K]                                              300.000000
+ MD_INI| Barostat temperature [K]                                     300.000000
+ MD_INI| Pressure [bar]                                       2.958191846894E+04
+ MD_INI| Cell volume [bohr^3]                                 8.727027650183E+03
+ MD_INI| Cell volume [ang^3]                                  1.293212057394E+03
+ MD_INI| Cell lengths [bohr]      2.05883772E+01  2.05883772E+01  2.05883772E+01
+ MD_INI| Cell lengths [ang]       1.08949000E+01  1.08949000E+01  1.08949000E+01
+ MD_INI| Cell angles [deg]        9.00000000E+01  9.00000000E+01  9.00000000E+01
+
+ --------------------------
+ MD STEP:            1 / 10
+ --------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.508451703900278
+
+ STRESS| Analytical stress tensor [bar]
+ STRESS|                        x                   y                   z
+ STRESS|      x        2.63371449497E+04   2.23680340920E-05   2.23679573032E-05
+ STRESS|      y        2.23680340920E-05   2.63371449497E+04   2.23679751836E-05
+ STRESS|      z        2.23679573032E-05   2.23679751836E-05   2.63371449497E+04
+ STRESS| 1/3 Trace                                             2.63371449497E+04
+ STRESS| Determinant                                           1.82686342841E+13
+
+ STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
+ STRESS|                        1                   2                   3
+ STRESS| Eigenvalues   2.63371449273E+04   2.63371449273E+04   2.63371449944E+04
+ STRESS|      x          -0.673731432983     -0.461252896134      0.577348873748
+ STRESS|      y           0.736321168588     -0.352847818770      0.577346995729
+ STRESS|      z          -0.062586683083      0.814091016163      0.577354938062
+
+ MD| ***************************************************************************
+ MD| Step number                                                               1
+ MD| Time [fs]                                                          0.500000
+ MD| Conserved quantity [hartree]                            -0.118507900498E+03
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.014193             0.014193
+ MD| Energy drift per atom [K]           0.132544661848E-01   0.000000000000E+00
+ MD| Potential energy [hartree]         -0.118508451704E+03  -0.118508451704E+03
+ MD| Kinetic energy [hartree]            0.533872083799E-10   0.533872083799E-10
+ MD| Temperature [K]                               0.000000             0.000000
+ MD| Pressure [bar]                      2.633714495091E+04   2.633714495091E+04
+ MD| Barostat temperature [K]            3.481125317540E+02   3.481125317540E+02
+ MD| Cell volume [bohr^3]                8.727830574761E+03   8.727830574761E+03
+ MD| Cell volume [ang^3]                 1.293331038540E+03   1.293331038540E+03
+ MD| ---------------------------------------------------------------------------
+ MD| Cell lengths [bohr]          2.05890086E+01  2.05890086E+01  2.05890086E+01
+ MD| Cell lengths [ang]           1.08952341E+01  1.08952341E+01  1.08952341E+01
+ MD| Average cell lengths [bohr]  2.05890086E+01  2.05890086E+01  2.05890086E+01
+ MD| Average cell lengths [ang]   1.08952341E+01  1.08952341E+01  1.08952341E+01
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     153
+
+ --------------------------
+ MD STEP:            2 / 10
+ --------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.508528295123398
+
+ STRESS| Analytical stress tensor [bar]
+ STRESS|                        x                   y                   z
+ STRESS|      x        2.61210412269E+04   2.10997976809E-05   2.10995040102E-05
+ STRESS|      y        2.10997976809E-05   2.61210412269E+04   2.10995131839E-05
+ STRESS|      z        2.10995040102E-05   2.10995131839E-05   2.61210412269E+04
+ STRESS| 1/3 Trace                                             2.61210412269E+04
+ STRESS| Determinant                                           1.78226161578E+13
+
+ STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
+ STRESS|                        1                   2                   3
+ STRESS| Eigenvalues   2.61210412058E+04   2.61210412058E+04   2.61210412691E+04
+ STRESS|      x          -0.589409038774     -0.565030672319      0.577353725501
+ STRESS|      y           0.784040097574     -0.227929100358      0.577346906640
+ STRESS|      z          -0.194622995578      0.792961956558      0.577350175408
+
+ MD| ***************************************************************************
+ MD| Step number                                                               2
+ MD| Time [fs]                                                          1.000000
+ MD| Conserved quantity [hartree]                            -0.118507900508E+03
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.006741             0.010467
+ MD| Energy drift per atom [K]           0.132202259433E-01   0.661011297166E-02
+ MD| Potential energy [hartree]         -0.118508528295E+03  -0.118508490000E+03
+ MD| Kinetic energy [hartree]            0.179346732078E-09   0.116366970229E-09
+ MD| Temperature [K]                               0.000000             0.000000
+ MD| Pressure [bar]                      2.612104123089E+04   2.622909309090E+04
+ MD| Barostat temperature [K]            3.964749952037E+02   3.722937634789E+02
+ MD| Cell volume [bohr^3]                8.728689653612E+03   8.728260114186E+03
+ MD| Cell volume [ang^3]                 1.293458340890E+03   1.293394689715E+03
+ MD| ---------------------------------------------------------------------------
+ MD| Cell lengths [bohr]          2.05896841E+01  2.05896841E+01  2.05896841E+01
+ MD| Cell lengths [ang]           1.08955916E+01  1.08955916E+01  1.08955916E+01
+ MD| Average cell lengths [bohr]  2.05893464E+01  2.05893464E+01  2.05893464E+01
+ MD| Average cell lengths [ang]   1.08954128E+01  1.08954128E+01  1.08954128E+01
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     153
+
+ --------------------------
+ MD STEP:            3 / 10
+ --------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.508609157363281
+
+ STRESS| Analytical stress tensor [bar]
+ STRESS|                        x                   y                   z
+ STRESS|      x        2.58910406871E+04   1.88838641125E-05   1.88842024278E-05
+ STRESS|      y        1.88838641125E-05   2.58910406871E+04   1.88842395959E-05
+ STRESS|      z        1.88842024278E-05   1.88842395959E-05   2.58910406871E+04
+ STRESS| 1/3 Trace                                             2.58910406871E+04
+ STRESS| Determinant                                           1.73559552461E+13
+
+ STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
+ STRESS|                        1                   2                   3
+ STRESS| Eigenvalues   2.58910406682E+04   2.58910406682E+04   2.58910407249E+04
+ STRESS|      x          -0.494832070443     -0.649466764026      0.577350971668
+ STRESS|      y           0.809878981515     -0.103821209951      0.577336289925
+ STRESS|      z          -0.315019455528      0.753268928597      0.577363545653
+
+ MD| ***************************************************************************
+ MD| Step number                                                               3
+ MD| Time [fs]                                                          1.500000
+ MD| Conserved quantity [hartree]                            -0.118507900519E+03
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.006458             0.009131
+ MD| Energy drift per atom [K]           0.131849094203E-01   0.880171178787E-02
+ MD| Potential energy [hartree]         -0.118508609157E+03  -0.118508529719E+03
+ MD| Kinetic energy [hartree]            0.305975611208E-09   0.179569850555E-09
+ MD| Temperature [K]                               0.000001             0.000000
+ MD| Pressure [bar]                      2.589104069396E+04   2.611640895859E+04
+ MD| Barostat temperature [K]            4.475360895029E+02   3.973745388202E+02
+ MD| Cell volume [bohr^3]                8.729604448572E+03   8.728708225648E+03
+ MD| Cell volume [ang^3]                 1.293593899515E+03   1.293461092981E+03
+ MD| ---------------------------------------------------------------------------
+ MD| Cell lengths [bohr]          2.05904034E+01  2.05904034E+01  2.05904034E+01
+ MD| Cell lengths [ang]           1.08959722E+01  1.08959722E+01  1.08959722E+01
+ MD| Average cell lengths [bohr]  2.05896987E+01  2.05896987E+01  2.05896987E+01
+ MD| Average cell lengths [ang]   1.08955993E+01  1.08955993E+01  1.08955993E+01
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     153
+
+ --------------------------
+ MD STEP:            4 / 10
+ --------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.508694118863161
+
+ STRESS| Analytical stress tensor [bar]
+ STRESS|                        x                   y                   z
+ STRESS|      x        2.56472829109E+04   1.56517049991E-05   1.56511091805E-05
+ STRESS|      y        1.56517049991E-05   2.56472829109E+04   1.56512262597E-05
+ STRESS|      z        1.56511091805E-05   1.56512262597E-05   2.56472829109E+04
+ STRESS| 1/3 Trace                                             2.56472829109E+04
+ STRESS| Determinant                                           1.68703497910E+13
+
+ STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
+ STRESS|                        1                   2                   3
+ STRESS| Eigenvalues   2.56472828953E+04   2.56472828953E+04   2.56472829422E+04
+ STRESS|      x          -0.679241314055     -0.453109166355      0.577341597882
+ STRESS|      y           0.732016124758     -0.361717474658      0.577332539895
+ STRESS|      z          -0.052760121060      0.814771472188      0.577376668851
+
+ MD| ***************************************************************************
+ MD| Step number                                                               4
+ MD| Time [fs]                                                          2.000000
+ MD| Conserved quantity [hartree]                            -0.118507900530E+03
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.007018             0.008602
+ MD| Energy drift per atom [K]           0.131487415014E-01   0.988846921626E-02
+ MD| Potential energy [hartree]         -0.118508694119E+03  -0.118508570819E+03
+ MD| Kinetic energy [hartree]            0.382816996167E-09   0.230381636958E-09
+ MD| Temperature [K]                               0.000001             0.000001
+ MD| Pressure [bar]                      2.564728291953E+04   2.599912744882E+04
+ MD| Barostat temperature [K]            5.011878575656E+02   4.233278685066E+02
+ MD| Cell volume [bohr^3]                8.730574493018E+03   8.729174792491E+03
+ MD| Cell volume [ang^3]                 1.293737645270E+03   1.293530231053E+03
+ MD| ---------------------------------------------------------------------------
+ MD| Cell lengths [bohr]          2.05911660E+01  2.05911660E+01  2.05911660E+01
+ MD| Cell lengths [ang]           1.08963758E+01  1.08963758E+01  1.08963758E+01
+ MD| Average cell lengths [bohr]  2.05900656E+01  2.05900656E+01  2.05900656E+01
+ MD| Average cell lengths [ang]   1.08957934E+01  1.08957934E+01  1.08957934E+01
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     153
+
+ --------------------------
+ MD STEP:            5 / 10
+ --------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.508783003317717
+
+ STRESS| Analytical stress tensor [bar]
+ STRESS|                        x                   y                   z
+ STRESS|      x        2.53899156151E+04   1.14314543377E-05   1.14314771544E-05
+ STRESS|      y        1.14314543377E-05   2.53899156151E+04   1.14314565941E-05
+ STRESS|      z        1.14314771544E-05   1.14314565941E-05   2.53899156151E+04
+ STRESS| 1/3 Trace                                             2.53899156151E+04
+ STRESS| Determinant                                           1.63675536229E+13
+
+ STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
+ STRESS|                        1                   2                   3
+ STRESS| Eigenvalues   2.53899156037E+04   2.53899156037E+04   2.53899156380E+04
+ STRESS|      x          -0.359387669035     -0.733115858425      0.577392103749
+ STRESS|      y          -0.455150195365      0.677851730867      0.577369319084
+ STRESS|      z           0.814664840904      0.055300715065      0.577289379695
+
+ MD| ***************************************************************************
+ MD| Step number                                                               5
+ MD| Time [fs]                                                          2.500000
+ MD| Conserved quantity [hartree]                            -0.118507900542E+03
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.007267             0.008335
+ MD| Energy drift per atom [K]           0.131108053958E-01   0.105329364522E-01
+ MD| Potential energy [hartree]         -0.118508783003E+03  -0.118508613256E+03
+ MD| Kinetic energy [hartree]            0.409933728687E-09   0.266292055304E-09
+ MD| Temperature [K]                               0.000001             0.000001
+ MD| Pressure [bar]                      2.538991562433E+04   2.587728508392E+04
+ MD| Barostat temperature [K]            5.573169049082E+02   4.501256757869E+02
+ MD| Cell volume [bohr^3]                8.731599292100E+03   8.729659692412E+03
+ MD| Cell volume [ang^3]                 1.293889504824E+03   1.293602085808E+03
+ MD| ---------------------------------------------------------------------------
+ MD| Cell lengths [bohr]          2.05919717E+01  2.05919717E+01  2.05919717E+01
+ MD| Cell lengths [ang]           1.08968021E+01  1.08968021E+01  1.08968021E+01
+ MD| Average cell lengths [bohr]  2.05904468E+01  2.05904468E+01  2.05904468E+01
+ MD| Average cell lengths [ang]   1.08959952E+01  1.08959952E+01  1.08959952E+01
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     153
+
+ --------------------------
+ MD STEP:            6 / 10
+ --------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.508875625868484
+
+ STRESS| Analytical stress tensor [bar]
+ STRESS|                        x                   y                   z
+ STRESS|      x        2.51190945152E+04   6.42146960983E-06   6.42155377827E-06
+ STRESS|      y        6.42146960983E-06   2.51190945152E+04   6.42134064038E-06
+ STRESS|      z        6.42155377827E-06   6.42134064038E-06   2.51190945152E+04
+ STRESS| 1/3 Trace                                             2.51190945152E+04
+ STRESS| Determinant                                           1.58493676680E+13
+
+ STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
+ STRESS|                        1                   2                   3
+ STRESS| Eigenvalues   2.51190945088E+04   2.51190945088E+04   2.51190945281E+04
+ STRESS|      x          -0.417359829987     -0.701743828507      0.577378880342
+ STRESS|      y          -0.399010281110      0.712350685231      0.577362361797
+ STRESS|      z           0.816456715253     -0.010587747809      0.577309563159
+
+ MD| ***************************************************************************
+ MD| Step number                                                               6
+ MD| Time [fs]                                                          3.000000
+ MD| Conserved quantity [hartree]                            -0.118507900554E+03
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.006952             0.008105
+ MD| Energy drift per atom [K]           0.130703790950E-01   0.109558435593E-01
+ MD| Potential energy [hartree]         -0.118508875626E+03  -0.118508656984E+03
+ MD| Kinetic energy [hartree]            0.420441832275E-09   0.291983684799E-09
+ MD| Temperature [K]                               0.000001             0.000001
+ MD| Pressure [bar]                      2.511909452465E+04   2.575091999071E+04
+ MD| Barostat temperature [K]            6.158046456527E+02   4.777388374312E+02
+ MD| Cell volume [bohr^3]                8.732678322978E+03   8.730162797507E+03
+ MD| Cell volume [ang^3]                 1.294049400701E+03   1.293676638290E+03
+ MD| ---------------------------------------------------------------------------
+ MD| Cell lengths [bohr]          2.05928199E+01  2.05928199E+01  2.05928199E+01
+ MD| Cell lengths [ang]           1.08972509E+01  1.08972509E+01  1.08972509E+01
+ MD| Average cell lengths [bohr]  2.05908423E+01  2.05908423E+01  2.05908423E+01
+ MD| Average cell lengths [ang]   1.08962044E+01  1.08962044E+01  1.08962044E+01
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     153
+
+ --------------------------
+ MD STEP:            7 / 10
+ --------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.508971789968797
+
+ STRESS| Analytical stress tensor [bar]
+ STRESS|                        x                   y                   z
+ STRESS|      x        2.48349831887E+04   1.00136473178E-06   1.00105419376E-06
+ STRESS|      y        1.00136473178E-06   2.48349831887E+04   1.00091861166E-06
+ STRESS|      z        1.00105419376E-06   1.00091861166E-06   2.48349831887E+04
+ STRESS| 1/3 Trace                                             2.48349831887E+04
+ STRESS| Determinant                                           1.53176312765E+13
+
+ STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
+ STRESS|                        1                   2                   3
+ STRESS| Eigenvalues   2.48349831887E+04   2.48349831887E+04   2.48349831887E+04
+ STRESS|      x           0.000000000000      1.000000000000      0.000000000000
+ STRESS|      y           0.000000000000      0.000000000000      1.000000000000
+ STRESS|      z           1.000000000000      0.000000000000      0.000000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                               7
+ MD| Time [fs]                                                          3.500000
+ MD| Conserved quantity [hartree]                            -0.118507900567E+03
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.006975             0.007943
+ MD| Energy drift per atom [K]           0.130279645833E-01   0.112518608484E-01
+ MD| Potential energy [hartree]         -0.118508971790E+03  -0.118508701956E+03
+ MD| Kinetic energy [hartree]            0.451932514024E-09   0.314833517546E-09
+ MD| Temperature [K]                               0.000001             0.000001
+ MD| Pressure [bar]                      2.483498319889E+04   2.562007187759E+04
+ MD| Barostat temperature [K]            6.765275595387E+02   5.061372263037E+02
+ MD| Cell volume [bohr^3]                8.733811035088E+03   8.730683974304E+03
+ MD| Cell volume [ang^3]                 1.294217251316E+03   1.293753868722E+03
+ MD| ---------------------------------------------------------------------------
+ MD| Cell lengths [bohr]          2.05937102E+01  2.05937102E+01  2.05937102E+01
+ MD| Cell lengths [ang]           1.08977221E+01  1.08977221E+01  1.08977221E+01
+ MD| Average cell lengths [bohr]  2.05912520E+01  2.05912520E+01  2.05912520E+01
+ MD| Average cell lengths [ang]   1.08964213E+01  1.08964213E+01  1.08964213E+01
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     153
+
+ --------------------------
+ MD STEP:            8 / 10
+ --------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.509071289565327
+
+ STRESS| Analytical stress tensor [bar]
+ STRESS|                        x                   y                   z
+ STRESS|      x        2.45377529392E+04  -4.30769694753E-06  -4.30766862519E-06
+ STRESS|      y       -4.30769694753E-06   2.45377529392E+04  -4.30823066155E-06
+ STRESS|      z       -4.30766862519E-06  -4.30823066155E-06   2.45377529392E+04
+ STRESS| 1/3 Trace                                             2.45377529392E+04
+ STRESS| Determinant                                           1.47742134174E+13
+
+ STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
+ STRESS|                        1                   2                   3
+ STRESS| Eigenvalues   2.45377529305E+04   2.45377529435E+04   2.45377529435E+04
+ STRESS|      x           0.577354399878     -0.688891785820     -0.438280736939
+ STRESS|      y           0.577284678283     -0.035193679011      0.815784165805
+ STRESS|      z           0.577411722397      0.724009331699     -0.377367447524
+
+ MD| ***************************************************************************
+ MD| Step number                                                               8
+ MD| Time [fs]                                                          4.000000
+ MD| Conserved quantity [hartree]                            -0.118507900580E+03
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.006949             0.007819
+ MD| Energy drift per atom [K]           0.129846140223E-01   0.114684549952E-01
+ MD| Potential energy [hartree]         -0.118509071290E+03  -0.118508748123E+03
+ MD| Kinetic energy [hartree]            0.539686757038E-09   0.342940172482E-09
+ MD| Temperature [K]                               0.000001             0.000001
+ MD| Pressure [bar]                      2.453775295128E+04   2.548478201181E+04
+ MD| Barostat temperature [K]            7.393574593634E+02   5.352897554361E+02
+ MD| Cell volume [bohr^3]                8.734996850412E+03   8.731223083817E+03
+ MD| Cell volume [ang^3]                 1.294392971015E+03   1.293833756509E+03
+ MD| ---------------------------------------------------------------------------
+ MD| Cell lengths [bohr]          2.05946422E+01  2.05946422E+01  2.05946422E+01
+ MD| Cell lengths [ang]           1.08982153E+01  1.08982153E+01  1.08982153E+01
+ MD| Average cell lengths [bohr]  2.05916758E+01  2.05916758E+01  2.05916758E+01
+ MD| Average cell lengths [ang]   1.08966455E+01  1.08966455E+01  1.08966455E+01
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     153
+
+ --------------------------
+ MD STEP:            9 / 10
+ --------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.509173913775214
+
+ STRESS| Analytical stress tensor [bar]
+ STRESS|                        x                   y                   z
+ STRESS|      x        2.42275826613E+04  -8.92387587387E-06  -8.92371801717E-06
+ STRESS|      y       -8.92387587387E-06   2.42275826613E+04  -8.92373506421E-06
+ STRESS|      z       -8.92371801717E-06  -8.92373506421E-06   2.42275826613E+04
+ STRESS| 1/3 Trace                                             2.42275826613E+04
+ STRESS| Determinant                                           1.42210037846E+13
+
+ STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
+ STRESS|                        1                   2                   3
+ STRESS| Eigenvalues   2.42275826434E+04   2.42275826702E+04   2.42275826702E+04
+ STRESS|      x           0.577358367385      0.707119176271     -0.408215367374
+ STRESS|      y           0.577359469232     -0.707094385496     -0.408256749225
+ STRESS|      z           0.577332970563     -0.000023442368      0.816508812293
+
+ MD| ***************************************************************************
+ MD| Step number                                                               9
+ MD| Time [fs]                                                          4.500000
+ MD| Conserved quantity [hartree]                            -0.118507900593E+03
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.006851             0.007712
+ MD| Energy drift per atom [K]           0.129406149812E-01   0.116320283270E-01
+ MD| Potential energy [hartree]         -0.118509173914E+03  -0.118508795433E+03
+ MD| Kinetic energy [hartree]            0.720642650904E-09   0.384907114529E-09
+ MD| Temperature [K]                               0.000002             0.000001
+ MD| Pressure [bar]                      2.422758267746E+04   2.534509319688E+04
+ MD| Barostat temperature [K]            8.041617682585E+02   5.651644235275E+02
+ MD| Cell volume [bohr^3]                8.736235163758E+03   8.731779981589E+03
+ MD| Cell volume [ang^3]                 1.294576470119E+03   1.293916280243E+03
+ MD| ---------------------------------------------------------------------------
+ MD| Cell lengths [bohr]          2.05956153E+01  2.05956153E+01  2.05956153E+01
+ MD| Cell lengths [ang]           1.08987302E+01  1.08987302E+01  1.08987302E+01
+ MD| Average cell lengths [bohr]  2.05921135E+01  2.05921135E+01  2.05921135E+01
+ MD| Average cell lengths [ang]   1.08968771E+01  1.08968771E+01  1.08968771E+01
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     153
+
+ --------------------------
+ MD STEP:           10 / 10
+ --------------------------
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]         -118.509279448240079
+
+ STRESS| Analytical stress tensor [bar]
+ STRESS|                        x                   y                   z
+ STRESS|      x        2.39046587070E+04  -1.23022079732E-05  -1.23023778302E-05
+ STRESS|      y       -1.23022079732E-05   2.39046587070E+04  -1.23024516821E-05
+ STRESS|      z       -1.23023778302E-05  -1.23024516821E-05   2.39046587070E+04
+ STRESS| 1/3 Trace                                             2.39046587070E+04
+ STRESS| Determinant                                           1.36599038563E+13
+
+ STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
+ STRESS|                        1                   2                   3
+ STRESS| Eigenvalues   2.39046586824E+04   2.39046587193E+04   2.39046587193E+04
+ STRESS|      x           0.577335009291     -0.408257194654      0.707114099746
+ STRESS|      y           0.577338475975     -0.408277643678     -0.707099462475
+ STRESS|      z           0.577377321347      0.816477451425     -0.000010390639
+
+ MD| ***************************************************************************
+ MD| Step number                                                              10
+ MD| Time [fs]                                                          5.000000
+ MD| Conserved quantity [hartree]                            -0.118507900607E+03
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.006867             0.007627
+ MD| Energy drift per atom [K]           0.128953192138E-01   0.117583574156E-01
+ MD| Potential energy [hartree]         -0.118509279448E+03  -0.118508843835E+03
+ MD| Kinetic energy [hartree]            0.101860252675E-08   0.448276655751E-09
+ MD| Temperature [K]                               0.000002             0.000001
+ MD| Pressure [bar]                      2.390465872984E+04   2.520104975017E+04
+ MD| Barostat temperature [K]            8.708038061908E+02   5.957283617938E+02
+ MD| Cell volume [bohr^3]                8.737525343067E+03   8.732354517736E+03
+ MD| Cell volume [ang^3]                 1.294767654965E+03   1.294001417715E+03
+ MD| ---------------------------------------------------------------------------
+ MD| Cell lengths [bohr]          2.05966292E+01  2.05966292E+01  2.05966292E+01
+ MD| Cell lengths [ang]           1.08992667E+01  1.08992667E+01  1.08992667E+01
+ MD| Average cell lengths [bohr]  2.05925651E+01  2.05925651E+01  2.05925651E+01
+ MD| Average cell lengths [ang]   1.08971161E+01  1.08971161E+01  1.08971161E+01
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     153
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                             48     0.000     0.000     0.001     0.001
+ 3d_local                            44     0.000     0.000     0.001     0.001
+ 3d_l_bw_i_16_16_16                  33     0.000     0.000     0.000     0.000
+ register_3d_local                    4     0.000     0.000     0.000     0.000
+ 3d_l_fw_i_16_16_16                  11     0.000     0.000     0.000     0.000
+ register_3d_l_fw_i_16_16_16          1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_i_16_16_16          1     0.000     0.000     0.000     0.000
+ register_3d_l_fw_o_16_16_16          1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_o_16_16_16          1     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  4           0           0
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 153
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                1
+ MP_Bcast               10                      4.
+ MP_Allreduce          357                    897.
+ MP_Sync                 1
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ F. Devynck, M. Iannuzzi, M. Krack.
+ Phys. Rev. B 85, 184103 (2012).
+ Frenkel pair recombinations in UO2: Importance of explicit description of 
+ polarizability in core-shell molecular dynamics simulations.
+ https://doi.org/10.1103/PhysRevB.85.184103
+
+ U. Essmann, L. Perera, M. L. Berkowitz, T. Darden, H. Lee, L. G. Pedersen.
+ J. Chem. Phys. 103, 8577-8593 (1995).
+ A smooth particle mesh Ewald method.
+ https://doi.org/10.1063/1.470117
+
+ P. J. Mitchell, D. Fincham.
+ J. Phys. Condens. Matter 5, 1031 (1993).
+ Shell model simulations by adiabatic dynamics.
+ https://doi.org/10.1088/0953-8984/5/8/006
+
+ B. G. Dick, A. W. Overhauser.
+ Phys. Rev. 112, 90 (1958).
+ Theory of the Dielectric Constants of Alkali Halide Crystals.
+ https://doi.org/10.1103/PhysRev.112.90
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.003    0.003    0.124    0.124
+ qs_mol_dyn_low                       1  2.0    0.003    0.003    0.080    0.080
+ fist_calc_energy_force              11  3.9    0.001    0.001    0.054    0.054
+ velocity_verlet                     10  3.0    0.001    0.001    0.049    0.049
+ force_nonbond                       11  4.9    0.047    0.047    0.047    0.047
+ fist_create_force_env                1  2.0    0.000    0.000    0.040    0.040
+ fist_init                            1  3.0    0.001    0.001    0.040    0.040
+ force_field_control                  1  4.0    0.001    0.001    0.038    0.038
+ force_field_pack                     1  5.0    0.000    0.000    0.038    0.038
+ force_field_pack_splines             2  6.0    0.000    0.000    0.037    0.037
+ spline_nonbond_control               2  7.0    0.037    0.037    0.037    0.037
+ md_write_output                     11  3.9    0.021    0.021    0.022    0.022
+ md_output                           10  3.0    0.000    0.000    0.020    0.020
+ spme_evaluate                       11  4.9    0.002    0.002    0.005    0.005
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 0
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-23 01:25:00.563
+ ***** ** ***  *** **   PROGRAM RAN ON                                      node
+ **    ****   ******    PROGRAM RAN BY                                      user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3856035
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/...
